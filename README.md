@@ -18,4 +18,4 @@ La raíz no lista las cotizaciones, para que un cliente no vea las de otros.
 - Por entregable: un pago igual con la firma y con cada entregable.
 
 ## Estructura de la página
-Portada, introducción, índice, paso a paso, inversión (tres planes en tarjetas), cronograma con los pagos marcados según la forma de pago, simulador (plan, forma de pago, COP/USD, IVA), aviso y cierre. Menú flotante arriba y animaciones de deslizamiento.
+Portada, introducción, paso a paso, inversión (tres planes en tarjetas) con el simulador como parte del mismo capítulo, cronograma con los pagos marcados, aviso y cierre. El menú flotante tiene Paso a paso, Inversión y Cronograma. Los pagos se nombran por entregable ("Al entregar el Naming"), no por semana.
