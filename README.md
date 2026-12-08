@@ -1,7 +1,7 @@
 # Cotizaciones · Omónimo
 
 Cada cotización es una carpeta con su propio `index.html` y se publica con GitHub Pages en
-`https://omonimo-design-house.github.io/cotizaciones/<carpeta>/`.
+`https://omonimo-design-house.github.io/Cotizaciones/<carpeta>/`.
 
 Nombre de carpeta: `cliente-servicio-AAAA-MM` (ej. `lauratat-branding-2026-12`).
 
