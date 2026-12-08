@@ -7,319 +7,340 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
-/* ============================================================
-   DATOS DE LA COTIZACIÓN — para una nueva cotización, editar solo este bloque
-   ============================================================ */
+/* ==================================================================
+   DATOS DE LA COTIZACIÓN
+   Para una cotización nueva: copiar la carpeta y editar SOLO este bloque.
+   ================================================================== */
 window.COTIZACION = {
   cliente: "@cliente",
   fecha: "Dic 2026",
-  descuento: 0.10,                 // 10% promo diciembre (poner 0 para quitar la promo)
-  promoTitulo: "Diciembre.",
-  promoAlza: "Desde enero 2027 los planes suben entre 10% y 15%.",
-  promoValidez: "Promoción válida para planes contratados en diciembre de 2026.",
-  tasaUSD: 3400,                   // COP por 1 USD (tasa fija, válida hasta 31-dic-2026)
-  tasaNota: "Tasa fija de $3.400 COP por USD, válida hasta el 31 de diciembre de 2026.",
+  descuento: 0.10,          // 0.10 = 10% (promo diciembre). Poner 0 para quitarla.
+  descuentoNota: "Precio de diciembre. Desde enero 2027 los planes suben entre 10% y 15%.",
+  tasaUSD: 3400,            // COP por 1 USD, tasa fija
+  tasaNota: "Valores en USD con tasa fija de $3.400 COP por dólar, válida hasta el 31 de diciembre de 2026.",
   iva: 0.19,
+  planInicial: "full",
   planes: [
     { id: "lite", n: "Plan 1", nombre: "Branding Lite", precio: 8900000,
       desc: "Lo esencial para comenzar con una identidad profesional. Perfecto para quienes están arrancando su marca y la quieren construir sobre bases sólidas.",
       incluye: ["Workshop", "ADN de marca", "Naming", "Identidad gráfica completa", "1 ronda de revisiones", "2 piezas gráficas para producción", "Brandbook"],
-      hitos: ["Firma del contrato", "Entrega ADN de marca", "Entrega Naming", "Entrega Identidad gráfica"] },
-    { id: "full", n: "Plan 2", nombre: "Full Branding", precio: 11400000, destacado: true,
+      duracion: "1,5 meses", semanas: 6,
+      fases: [ ["Workshop",0,1], ["ADN de marca",1,2], ["Naming",2,3], ["Identidad gráfica",3,5], ["Revisión",5,6] ],
+      // hitos de pago: [nombre, semana]
+      entregables: [ ["Firma del contrato",0], ["Entrega ADN de marca",2], ["Entrega Naming",3], ["Entrega Identidad gráfica",5] ],
+      mitad: "Entrega Naming" },
+    { id: "full", n: "Plan 2", nombre: "Full Branding", precio: 11400000, recomendado: true,
       desc: "Una identidad poderosa para destacar y competir. Perfecto para negocios que necesitan una marca robusta, con una posición clara en el mercado.",
       incluye: ["Workshop", "ADN de marca", "Benchmarking", "Naming", "Identidad gráfica completa", "2 rondas de revisiones", "4 piezas gráficas para producción"],
-      hitos: ["Firma del contrato", "Entrega ADN de marca", "Entrega Benchmarking", "Entrega Naming", "Entrega Identidad gráfica"] },
+      duracion: "2 meses", semanas: 8,
+      fases: [ ["Workshop",0,1], ["ADN de marca",1,2], ["Benchmarking",2,3.5], ["Naming",3.5,4.5], ["Identidad gráfica",4.5,7], ["Revisiones",7,8] ],
+      entregables: [ ["Firma del contrato",0], ["Entrega ADN de marca",2], ["Entrega Benchmarking",3.5], ["Entrega Naming",4.5], ["Entrega Identidad gráfica",7] ],
+      mitad: "Entrega Benchmarking" },
     { id: "partner", n: "Plan 3", nombre: "Branding Partner", precio: 14900000,
       desc: "Nuestro plan premium: tu marca no solo se presenta al mercado, crece contigo. Este plan convierte tu inversión en una alianza de crecimiento continuo, asegurando que tu marca evolucione, se adapte y se mantenga relevante en el tiempo.",
-      incluye: ["Todo lo de Branding Lite y Full Branding, más:", "Content playbook", "Estrategia de lanzamiento", "8 piezas gráficas para producción", "Consultoría creativa x 2 meses", "20% de descuento en un servicio adicional"],
-      hitos: ["Firma del contrato", "Entrega ADN de marca", "Entrega Benchmarking", "Entrega Naming", "Entrega Identidad gráfica"] }
+      incluye: ["Todo lo incluido en Branding Lite y Full Branding, más:", "Content playbook", "Estrategia de lanzamiento", "8 piezas gráficas para producción", "Consultoría creativa x 2 meses", "20% de descuento en un servicio adicional"],
+      duracion: "3 a 4 meses", semanas: 16,
+      fases: [ ["Workshop",0,1], ["ADN de marca",1,2], ["Benchmarking",2,3.5], ["Naming",3.5,4.5], ["Identidad gráfica",4.5,7], ["Revisiones",7,8], ["Content playbook y lanzamiento",8,10], ["Consultoría creativa",8,16] ],
+      entregables: [ ["Firma del contrato",0], ["Entrega ADN de marca",2], ["Entrega Benchmarking",3.5], ["Entrega Naming",4.5], ["Entrega Identidad gráfica",7] ],
+      mitad: "Entrega Benchmarking" }
   ]
 };
 </script>
 <style>
+/* Escala: el diseño de Figma es de 1920px. 1u = 1px a 1920 de ancho. */
 :root{
-  --bg:#F5F5F7; --ink:#737B82; --ink-2:#4a5056; --dark:#141417; --line:rgba(115,123,130,.28);
-  --card:rgba(255,255,255,.6);
-  --pad: clamp(20px, 4.2vw, 80px);
-  --ease: cubic-bezier(.2,.7,.2,1);
+  --u: calc(100vw / 1920);
+  --bg:#F5F5F7; --ink:#737B82; --dark:#151415; --line:rgba(115,123,130,.55); --soft:rgba(115,123,130,.25);
+  --left: max(20px, calc(80 * var(--u)));
+  --col: max(20px, calc(365 * var(--u)));
+  --right: max(20px, calc(80 * var(--u)));
+  --ease: cubic-bezier(.22,.61,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-.thin{font-weight:100;letter-spacing:-.045em;line-height:.85}
-.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
-.wrap{padding:0 var(--pad)}
-.grid{display:grid;grid-template-columns:minmax(150px,248px) 1fr;gap:36px}
-@media (max-width:820px){.grid{grid-template-columns:1fr;gap:12px}}
-.rule{height:1px;background:currentColor;opacity:.7}
-.head{display:grid;grid-template-columns:minmax(150px,248px) 1fr;gap:36px;padding-top:56px}
-.head .meta{font-size:14px;font-weight:600;line-height:1.3}
-.head .tag{font-size:clamp(20px,1.6vw,30px);font-weight:600}
-@media (max-width:820px){.head{grid-template-columns:1fr;gap:10px}.head .rule.l{display:none}}
-section{position:relative}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.4}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-/* ---------- NAV ---------- */
-.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;align-items:center;
-  padding:6px;border-radius:999px;background:rgba(245,245,247,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
-  border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 40px rgba(0,0,0,.08);transition:opacity .4s var(--ease),transform .4s var(--ease)}
-.nav.hide{opacity:0;transform:translate(-50%,-20px);pointer-events:none}
-.nav a{text-decoration:none;font-size:13px;letter-spacing:.06em;padding:9px 16px;border-radius:999px;color:var(--ink-2);transition:background .25s,color .25s;white-space:nowrap}
-.nav a.on{background:var(--dark);color:#fff}
-.nav .logo{display:flex;align-items:center;padding:4px 10px 4px 6px}
-.nav .logo svg{width:28px;height:28px}
-@media (max-width:640px){.nav{top:auto;bottom:14px;max-width:calc(100vw - 20px);overflow-x:auto}.nav .logo{display:none}.nav a{padding:9px 12px;font-size:12px}}
-.progress{position:fixed;top:0;left:0;height:2px;background:var(--dark);z-index:60;width:0}
+/* cabecera de sección */
+.frame{position:relative;padding:0 var(--right) calc(140 * var(--u)) var(--left)}
+.hd{display:grid;grid-template-columns:calc(248 * var(--u)) 1fr;column-gap:calc(36 * var(--u));padding-top:max(28px,calc(57 * var(--u)))}
+.hd .r{height:max(1px,calc(2 * var(--u)));background:currentColor;opacity:.9}
+.hd .meta{font-size:max(11px,calc(15 * var(--u)));font-weight:600;line-height:1.27;margin-top:max(8px,calc(14 * var(--u)))}
+.hd .tag{font-size:max(16px,calc(30 * var(--u)));font-weight:600;margin-top:max(6px,calc(14 * var(--u)))}
+.body{padding-left:calc(var(--col) - var(--left))}
+@media (max-width:760px){.hd{grid-template-columns:30% 1fr;column-gap:12px}.body{padding-left:0}}
+.dark{background:var(--dark);color:#F5F5F7}
+.black{background:#000;color:#fff}
 
-/* ---------- COVER ---------- */
-.cover{background:#000;color:#fff;min-height:100svh;display:flex;flex-direction:column;padding:56px var(--pad) 48px}
-.cover .top{display:grid;grid-template-columns:minmax(150px,248px) 1fr auto;gap:36px;font-size:13px;line-height:1.35}
+/* MENÚ */
+.menu-btn{position:fixed;top:max(96px,calc(250 * var(--u)));border:1px solid rgba(255,255,255,.35);right:max(16px,calc(80 * var(--u)));z-index:80;width:max(58px,calc(68 * var(--u)));aspect-ratio:1;border-radius:50%;
+  background:#000;color:#fff;font-size:max(10px,calc(12 * var(--u)));letter-spacing:.28em;font-weight:500;display:grid;place-items:center;padding-left:.28em;transition:transform .3s var(--ease)}
+.menu-btn:hover{transform:scale(1.06)}
+.overlay{position:fixed;inset:0;z-index:70;background:var(--dark);color:#F5F5F7;display:flex;flex-direction:column;justify-content:center;padding:0 var(--right) 0 var(--col);
+  opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
+.overlay.open{opacity:1;visibility:visible}
+.overlay a{display:flex;align-items:baseline;gap:calc(40 * var(--u));padding:max(6px,calc(12 * var(--u))) 0;transform:translateY(16px);opacity:0;transition:transform .6s var(--ease),opacity .6s var(--ease)}
+.overlay.open a{transform:none;opacity:1}
+.overlay a:nth-child(2){transition-delay:.05s}.overlay a:nth-child(3){transition-delay:.1s}.overlay a:nth-child(4){transition-delay:.15s}
+.overlay a small{font-size:max(12px,calc(20 * var(--u)));font-weight:500;width:2em}
+.overlay a span{font-size:max(48px,calc(130 * var(--u)));font-weight:100;letter-spacing:-.045em;line-height:1.05;border-bottom:1px solid rgba(245,245,247,.5)}
+.overlay a:hover span{border-color:#fff}
+
+/* PORTADA */
+.cover{min-height:100svh;display:flex;flex-direction:column;padding:0 var(--right) max(28px,calc(60 * var(--u))) var(--left)}
+.cover .top{display:grid;grid-template-columns:calc(248 * var(--u)) 1fr calc(260 * var(--u));column-gap:calc(36 * var(--u));padding-top:max(28px,calc(57 * var(--u)));font-size:max(11px,calc(15 * var(--u)));line-height:1.3}
+.cover .top .r{height:1px;background:rgba(255,255,255,.55);margin-bottom:max(10px,calc(28 * var(--u)))}
 .cover .top b{font-weight:600}
-.cover .top .r{text-align:right}
-.cover .top .rule{grid-column:auto;opacity:.5;margin-bottom:14px}
-.cover .mid{flex:1;display:flex;align-items:center;gap:clamp(16px,3vw,48px)}
-.cover .seal{width:clamp(70px,8vw,150px);flex:none;animation:spin 40s linear infinite}
-.cover .seal{--seal-bg:#fff;--seal-fg:#000}
-@keyframes spin{to{transform:rotate(360deg)}}
-.cover h1{font-size:clamp(84px,19vw,380px);color:#fff}
-.cover .sub{font-size:13px;letter-spacing:.5em;margin-left:clamp(0px,4vw,60px)}
-.cover .scroll{font-size:12px;letter-spacing:.3em;opacity:.6;display:flex;gap:10px;align-items:center}
-.cover .scroll i{display:block;width:1px;height:38px;background:#fff;animation:drip 2s var(--ease) infinite;transform-origin:top}
-@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:820px){.cover .top{grid-template-columns:1fr 1fr}.cover .top>div:first-child{grid-column:1/-1}}
+.cover .top .end{text-align:right}
+.cover .mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding-left:calc(var(--col) - var(--left) - 46 * var(--u))}
+.cover h1{font-size:max(76px,calc(330 * var(--u)));font-weight:100;letter-spacing:-.045em;line-height:1}
+.cover .sub{font-size:max(11px,calc(17 * var(--u)));letter-spacing:.55em;margin:max(6px,calc(10 * var(--u))) 0 0 calc(46 * var(--u))}
+@media (max-width:760px){.cover .top{grid-template-columns:1fr 1fr}.cover .top>div:last-child{display:none}}
 
-/* ---------- INTRO ---------- */
-.intro .statement{font-size:clamp(34px,5.6vw,104px);font-weight:200;letter-spacing:-.035em;line-height:1.02;color:var(--ink);padding:clamp(60px,10vw,190px) 0 40px}
-.disc{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:120px}
-.disc span{border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-size:13px;letter-spacing:.18em}
-.intro p.lead{font-size:16px;max-width:248px;font-weight:300}
+/* INTRO */
+.intro-wrap{display:grid;grid-template-columns:calc(248 * var(--u)) 1fr;column-gap:calc(36 * var(--u));align-items:start}
+.statement{font-size:max(30px,calc(96 * var(--u)));font-weight:200;letter-spacing:-.035em;line-height:1.08;padding-top:max(60px,calc(190 * var(--u)));max-width:calc(1383 * var(--u) + 120px)}
+.intro-wrap aside{padding-top:max(60px,calc(230 * var(--u)));font-size:max(13px,calc(20 * var(--u)));font-weight:300;line-height:1.4}
+.intro-wrap aside p{margin-bottom:max(20px,calc(40 * var(--u)))}
+.intro-wrap aside ul{list-style:none;font-weight:600;letter-spacing:.16em;font-size:max(11px,calc(15 * var(--u)));line-height:2.2}
+@media (max-width:760px){.intro-wrap{grid-template-columns:1fr}.intro-wrap aside{order:2;padding-top:30px}}
 
-/* ---------- DIVIDER ---------- */
-.divider{padding:90px 0 120px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
-.divider h2{font-size:clamp(90px,15vw,300px)}
-.divider p{max-width:420px;font-size:clamp(18px,1.6vw,26px);font-weight:300}
+/* ÍNDICE */
+.index{padding-top:max(40px,calc(120 * var(--u)))}
+.index a{display:flex;align-items:baseline;gap:max(16px,calc(40 * var(--u)));margin-bottom:max(18px,calc(48 * var(--u)));width:max-content;max-width:100%}
+.index a small{font-size:max(12px,calc(20 * var(--u)));font-weight:600;width:2em}
+.index a span{font-size:max(44px,calc(120 * var(--u)));font-weight:100;letter-spacing:-.045em;line-height:1.05;border-bottom:1px solid var(--ink)}
+.index a span i{font-style:normal;display:inline-block;transition:transform .4s var(--ease)}
+.index a:hover span i{transform:translate(6px,-6px)}
 
-/* ---------- STEPS ---------- */
-.steps{padding-bottom:80px}
-.step{display:grid;grid-template-columns:minmax(150px,248px) 1fr 1fr;gap:36px;padding:56px 0;border-top:1px solid var(--line)}
-.step .num{font-size:clamp(60px,7vw,130px)}
-.step h3{font-size:clamp(44px,5vw,96px);font-weight:100;letter-spacing:-.04em;line-height:.95;margin-bottom:24px}
-.step p{font-size:18px;font-weight:300;max-width:540px}
-.step ul{list-style:none;margin-top:6px}
-.step li{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
-.step li b{font-weight:500;min-width:26px}
-.step .label{margin-bottom:8px}
-@media (max-width:960px){.step{grid-template-columns:1fr;gap:16px}}
+/* DIVISOR */
+.divider{min-height:min(100svh, calc(982 * var(--u) + 200px))}
+.divider .in{display:grid;grid-template-columns:calc(248 * var(--u)) 1fr;column-gap:calc(36 * var(--u));padding-top:max(40px,calc(90 * var(--u)))}
+.divider p{font-size:max(13px,calc(20 * var(--u)));font-weight:300;line-height:1.4;max-width:248px}
+.divider h2{font-size:max(84px,calc(381 * var(--u)));font-weight:100;letter-spacing:-.08em;line-height:.8;white-space:nowrap;padding-top:max(10px,calc(60 * var(--u)))}
+@media (max-width:760px){.divider .in{grid-template-columns:1fr;row-gap:30px}}
 
-/* ---------- PLANS ---------- */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 0 60px}
-@media (max-width:1000px){.plans{grid-template-columns:1fr}}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:18px;position:relative;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.plan:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.07)}
-.plan.star{background:#fff}
-.plan .badge{position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.2em;padding:7px 12px;border-radius:999px;background:var(--dark);color:#fff}
-.plan h3{font-size:clamp(46px,4vw,70px)}
-.plan .desc{font-size:15px;font-weight:300;min-height:8em}
-.price .old{font-size:14px;letter-spacing:.06em}
-.price .old s{opacity:.9}
-.price .now{font-size:clamp(30px,2.6vw,44px);font-weight:200;letter-spacing:-.02em;color:var(--ink-2)}
-.price .now small{font-size:.42em;vertical-align:top;letter-spacing:.05em;margin-left:4px}
-.save{display:inline-block;align-self:flex-start;background:var(--dark);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500}
-.plan ul{list-style:none;border-top:1px solid var(--line)}
-.plan li{padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.plan li.note{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}
-.plan .pick{margin-top:auto;padding:14px;border-radius:999px;border:1px solid var(--ink-2);font-size:14px;letter-spacing:.08em;transition:background .25s,color .25s}
-.plan .pick:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+/* PASOS */
+.step .num{font-size:max(110px,calc(381 * var(--u)));font-weight:400;letter-spacing:-.092em;line-height:.743;padding-top:max(60px,calc(126 * var(--u)))}
+.step h3{font-size:max(50px,calc(152 * var(--u)));font-weight:100;letter-spacing:-.072em;line-height:.82;margin-top:max(40px,calc(100 * var(--u)))}
+.step .desc{font-size:max(16px,calc(24 * var(--u)));font-weight:300;line-height:1.38;max-width:720px;margin-top:max(24px,calc(44 * var(--u)))}
+.label{font-size:max(11px,calc(15 * var(--u)));font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.step .label{margin-top:max(30px,calc(56 * var(--u)))}
+.items{list-style:none;max-width:720px;margin-top:max(16px,calc(36 * var(--u)))}
+.items li{border-top:1px solid var(--line);padding:max(12px,calc(16 * var(--u))) 0 max(16px,calc(24 * var(--u)))}
+.items li b{display:block;font-size:max(10px,calc(14 * var(--u)));font-weight:700;letter-spacing:.2em;margin-bottom:6px}
+.items li span{font-size:max(16px,calc(24 * var(--u)));font-weight:300;letter-spacing:.016em}
 
-/* ---------- PROMO / SIMULATOR ---------- */
-.promo{background:var(--dark);color:#fff;border-radius:clamp(0px,3vw,40px);margin:0 clamp(0px,1.4vw,24px);padding:0 0 80px}
-.promo .head{color:rgba(255,255,255,.7)}
-.promo h2{font-size:clamp(90px,15vw,280px);color:#fff;padding:80px 0 24px}
-.promo .lead{font-size:clamp(18px,1.6vw,24px);font-weight:300;max-width:860px;color:rgba(255,255,255,.8)}
-.urg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:48px 0}
-@media (max-width:820px){.urg{grid-template-columns:1fr}}
-.urg>div{border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px}
-.urg .k{font-size:12px;letter-spacing:.22em;opacity:.55;text-transform:uppercase}
-.urg .v{font-size:clamp(34px,3.4vw,56px);font-weight:200;letter-spacing:-.03em;margin-top:8px}
-.urg .v.up{color:#ff8a7a}
-.countdown{display:flex;gap:10px;align-items:baseline}
-.countdown span{font-variant-numeric:tabular-nums}
-.sim{background:#f5f5f7;color:var(--ink-2);border-radius:28px;padding:clamp(22px,3vw,44px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,3vw,56px)}
-@media (max-width:960px){.sim{grid-template-columns:1fr}}
-.sim h3{font-size:clamp(40px,3.6vw,64px);margin-bottom:22px;color:var(--ink)}
-.ctl{margin-bottom:22px}
-.ctl .eyebrow{display:block;margin-bottom:10px;color:var(--ink)}
-.seg{display:flex;flex-wrap:wrap;gap:6px;background:rgba(115,123,130,.1);border-radius:16px;padding:5px}
-.seg button{flex:1 1 auto;padding:11px 14px;border-radius:12px;font-size:14px;transition:background .25s,color .25s,box-shadow .25s}
-.seg button.on{background:#fff;color:var(--dark);box-shadow:0 2px 10px rgba(0,0,0,.08);font-weight:500}
-.toggle{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;user-select:none}
-.toggle input{appearance:none;width:42px;height:24px;border-radius:999px;background:rgba(115,123,130,.3);position:relative;transition:background .25s;cursor:pointer}
-.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
-.toggle input:checked{background:var(--dark)}.toggle input:checked::after{transform:translateX(18px)}
-.out .total{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.out .total .big{font-size:clamp(38px,3.6vw,60px);font-weight:200;letter-spacing:-.03em;color:var(--dark);line-height:1}
-.out .total .small{font-size:14px;text-align:right}
-.out .total s{opacity:.8}
-.out .cuota{font-size:15px;padding:16px 0 6px;font-weight:500;color:var(--dark)}
-.out ol{list-style:none}
-.out li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;opacity:0;transform:translateY(8px);animation:rise .5s var(--ease) forwards}
-.out li b{font-weight:500;color:var(--ink)}
-.out li .amt{font-variant-numeric:tabular-nums;color:var(--dark);font-weight:500}
-.out li.last{font-weight:500}
-.out .fine{font-size:13px;margin-top:16px;line-height:1.5}
-@keyframes rise{to{opacity:1;transform:none}}
+/* CRONOGRAMA */
+.tabs{display:flex;flex-wrap:wrap;gap:max(18px,calc(48 * var(--u)));margin-top:max(40px,calc(110 * var(--u)))}
+.tabs button{font-size:max(15px,calc(24 * var(--u)));font-weight:300;padding-bottom:6px;border-bottom:1px solid transparent;opacity:.55;transition:opacity .3s,border-color .3s}
+.tabs button.on{opacity:1;border-color:var(--ink)}
+.tabs button:hover{opacity:1}
+.dur{display:flex;align-items:baseline;gap:max(14px,calc(30 * var(--u)));flex-wrap:wrap;margin-top:max(30px,calc(60 * var(--u)))}
+.dur strong{font-size:max(60px,calc(200 * var(--u)));font-weight:100;letter-spacing:-.06em;line-height:.9}
+.dur span{font-size:max(14px,calc(20 * var(--u)));font-weight:300;max-width:340px}
+.gantt{margin-top:max(40px,calc(80 * var(--u)));max-width:calc(1475 * var(--u) + 40px)}
+.g-axis,.g-row{display:grid;grid-template-columns:minmax(130px,calc(330 * var(--u))) 1fr;align-items:center}
+.g-axis{font-size:max(10px,calc(13 * var(--u)));font-weight:700;letter-spacing:.16em;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.g-axis .ticks{position:relative;height:1.2em}
+.g-axis .ticks i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.g-row{border-bottom:1px solid var(--soft);padding:max(10px,calc(16 * var(--u))) 0}
+.g-row .name{font-size:max(14px,calc(20 * var(--u)));font-weight:300;padding-right:16px}
+.track{position:relative;height:max(10px,calc(14 * var(--u)))}
+.bar{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease)}
+.gantt.in .bar{transform:scaleX(1)}
+.pay{position:absolute;top:50%;width:max(14px,calc(18 * var(--u)));aspect-ratio:1;border-radius:50%;background:var(--bg);border:2px solid var(--dark);transform:translate(-50%,-50%);z-index:2}
+.g-pay .name{font-weight:600}
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px;font-size:max(12px,calc(15 * var(--u)))}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--dark);vertical-align:-1px;margin-right:8px}
+.legend i.b{border:0;border-radius:6px;width:22px;height:8px;background:var(--ink);vertical-align:1px}
+.fine{font-size:max(12px,calc(16 * var(--u)));font-weight:300;margin-top:max(18px,calc(30 * var(--u)));max-width:900px;line-height:1.5}
 
-/* ---------- LEGAL / FOOTER ---------- */
-.legal p{font-size:clamp(20px,1.9vw,30px);font-weight:200;max-width:1100px;padding:70px 0 120px;letter-spacing:-.01em}
-footer{background:#000;color:#fff;padding:56px var(--pad)}
-footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:13px;line-height:1.4}
-footer .big{font-size:clamp(70px,14vw,260px);color:#fff;margin:80px 0 20px}
-footer a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+/* PLANES */
+.plan .grid{display:grid;grid-template-columns:1fr calc(626 * var(--u) + 40px);column-gap:calc(120 * var(--u));align-items:start}
+@media (max-width:900px){.plan .grid{grid-template-columns:1fr;row-gap:40px}}
+.plan h3{font-size:max(64px,calc(152 * var(--u)));font-weight:100;letter-spacing:-.072em;line-height:.82;margin-top:max(50px,calc(170 * var(--u)))}
+.plan .pdesc{font-size:max(15px,calc(21 * var(--u)));font-weight:300;line-height:1.38;max-width:531px;margin-top:max(24px,calc(50 * var(--u)))}
+.plan .old{font-size:max(12px,calc(17 * var(--u)));letter-spacing:.18em;text-transform:uppercase;margin-top:max(28px,calc(40 * var(--u)))}
+.plan .price{font-size:max(38px,calc(60 * var(--u)));font-weight:100;line-height:1.2}
+.plan .price sup{font-size:.42em;font-weight:200;margin-left:.3em;vertical-align:.95em}
+.plan .save{display:inline-block;margin-top:12px;font-size:max(12px,calc(15 * var(--u)));font-weight:500;letter-spacing:.04em;padding:7px 14px;border-radius:99px;border:1px solid var(--ink)}
+.plan .note{font-size:max(12px,calc(15 * var(--u)));font-weight:300;margin-top:10px}
+.plan .rec{display:inline-block;margin-left:14px;font-size:max(10px,calc(13 * var(--u)));font-weight:700;letter-spacing:.22em;padding:6px 12px;border-radius:99px;background:var(--ink);color:var(--bg);vertical-align:middle}
+.pill{display:inline-block;margin-top:max(40px,calc(110 * var(--u)));padding:max(10px,calc(12 * var(--u))) max(26px,calc(46 * var(--u)));border-radius:99px;font-size:max(16px,calc(30 * var(--u)));font-weight:300;letter-spacing:.06em;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.35));box-shadow:0 1px 0 #fff inset,0 6px 18px rgba(0,0,0,.06);border:1px solid rgba(255,255,255,.9)}
+.inc{list-style:none;margin-top:max(24px,calc(50 * var(--u)))}
+.inc li{font-size:max(13px,calc(20 * var(--u)));letter-spacing:.2em;text-transform:uppercase;line-height:3.3}
+.inc li.lead{text-decoration:underline;text-underline-offset:4px;line-height:1.6;margin-bottom:.8em}
+.plan .cta{display:inline-block;margin-top:max(30px,calc(50 * var(--u)));font-size:max(14px,calc(20 * var(--u)));font-weight:300;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.plan .cta i{font-style:normal;display:inline-block;transition:transform .35s var(--ease)}
+.plan .cta:hover i{transform:translateY(4px)}
 
-/* ---------- REVEAL ---------- */
-.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+/* SIMULADOR */
+.sim h2{font-size:max(64px,calc(152 * var(--u)));font-weight:100;letter-spacing:-.072em;line-height:.82;margin-top:max(50px,calc(150 * var(--u)))}
+.sim .lead{font-size:max(15px,calc(21 * var(--u)));font-weight:300;max-width:640px;margin-top:max(20px,calc(40 * var(--u)))}
+.ctl{margin-top:max(26px,calc(50 * var(--u)))}
+.ctl .tabs{margin-top:12px}
+.opts{display:flex;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:10px;font-size:max(14px,calc(18 * var(--u)));font-weight:300;cursor:pointer;padding-bottom:8px}
+.chk input{appearance:none;width:36px;height:20px;border-radius:99px;border:1px solid var(--ink);position:relative;cursor:pointer;transition:background .3s}
+.chk input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:transform .3s var(--ease),background .3s}
+.chk input:checked{background:var(--ink)}.chk input:checked::after{transform:translateX(16px);background:var(--bg)}
+.result{margin-top:max(40px,calc(80 * var(--u)));max-width:calc(1475 * var(--u) + 40px)}
+.result .tot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:max(16px,calc(28 * var(--u)));border-bottom:1px solid var(--line)}
+.result .big{font-size:max(46px,calc(110 * var(--u)));font-weight:100;letter-spacing:-.05em;line-height:.95}
+.result .side{text-align:right;font-size:max(12px,calc(16 * var(--u)));letter-spacing:.12em;text-transform:uppercase;line-height:1.7}
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:max(40px,calc(70 * var(--u))) 1fr max(90px,calc(220 * var(--u))) max(120px,calc(260 * var(--u)));align-items:baseline;gap:12px;border-bottom:1px solid var(--soft);padding:max(14px,calc(22 * var(--u))) 0;animation:fade .5s var(--ease) both}
+.rows b{font-size:max(10px,calc(14 * var(--u)));font-weight:700;letter-spacing:.2em}
+.rows .h{font-size:max(16px,calc(24 * var(--u)));font-weight:300}
+.rows .h small{display:block;font-size:max(12px,calc(15 * var(--u)));opacity:.8;margin-top:2px}
+.rows .w{font-size:max(11px,calc(15 * var(--u)));letter-spacing:.12em;text-transform:uppercase}
+.rows .a{text-align:right;font-size:max(16px,calc(26 * var(--u)));font-weight:300;font-variant-numeric:tabular-nums;color:var(--dark)}
+@media (max-width:640px){.rows li{grid-template-columns:34px 1fr auto}.rows .w{display:none}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* AVISO / CIERRE */
+.aviso h2{font-size:max(64px,calc(152 * var(--u)));font-weight:100;letter-spacing:-.072em;line-height:.82;margin-top:max(50px,calc(150 * var(--u)))}
+.aviso p{font-size:max(17px,calc(30 * var(--u)));font-weight:200;line-height:1.4;max-width:1300px;margin-top:max(30px,calc(70 * var(--u)))}
+.closing{min-height:min(85svh,calc(816 * var(--u) + 200px))}
+.closing .word{flex:1;display:flex;align-items:flex-end;font-size:max(70px,calc(420 * var(--u)));font-weight:100;letter-spacing:-.06em;line-height:.8;padding-bottom:max(30px,calc(80 * var(--u)))}
+.closing .word sup{font-size:.25em;font-weight:200;vertical-align:2.2em;margin-left:.04em}
+
+/* animación sobria */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
-.split .w{display:inline-block;overflow:hidden;vertical-align:top}
-.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
-.split.in .w>span{transform:none}
-@media (prefers-reduced-motion:reduce){.rv,.split .w>span{opacity:1!important;transform:none!important;transition:none}.cover .seal{animation:none}}
-
-/* ---------- PRINT ---------- */
-@media print{.nav,.progress,.cover .scroll{display:none}.rv,.split .w>span{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.bar{transform:none;transition:none}}
+@media print{.menu-btn,.overlay{display:none}.rv{opacity:1;transform:none}.bar{transform:none}}
 </style>
 </head>
 <body>
-<div class="progress" id="progress"></div>
 
-<nav class="nav hide" id="nav" aria-label="Secciones">
-  <a class="logo" href="#inicio" aria-label="Inicio"><svg viewBox="0 0 151 147" aria-hidden="true"><use href="#seal"/></svg></a>
-  <a href="#proceso">Paso a paso</a>
-  <a href="#inversion">Inversión</a>
-  <a href="#diciembre">Diciembre</a>
-  <a href="#simulador">Simulador</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay">MENÚ</button>
+<nav class="overlay" id="overlay" aria-label="Secciones">
+  <a href="#proceso"><small>01</small><span>Paso a paso</span></a>
+  <a href="#cronograma"><small>02</small><span>Cronograma</span></a>
+  <a href="#inversion"><small>03</small><span>Inversión</span></a>
+  <a href="#simulador"><small>04</small><span>Simulador</span></a>
 </nav>
 
-<svg width="0" height="0" style="position:absolute">
-  <symbol id="seal" viewBox="0 0 151 147">
-    <path fill="var(--seal-bg,#141417)" d="M75.4 0C33.7581 0 0 32.8626 0 73.4C0 113.937 33.7581 146.8 75.4 146.8C117.042 146.8 150.8 113.937 150.8 73.4C150.8 32.8626 117.042 0 75.4 0Z"/>
-    <g fill="var(--seal-fg,#F5F5F7)">
-    <path d="M88.3454 49.5658H86.7358C86.7358 47.3167 80.7135 46.3219 80.7135 51.2571H88.3454V49.5658Z"/>
-    <path d="M50.8753 77.8557C50.7439 78.4917 50.357 79.5399 50.3315 79.6038C50.868 79.1597 53.6784 77.0278 59.4015 69.545C59.2081 70.2982 58.9015 71.0977 58.8832 71.1474C62.566 67.6618 63.8362 60.4846 63.0843 65.0361C63.7121 64.1336 65.5991 61.4723 64.8216 58.0187C65.1866 58.4629 65.4713 58.8679 65.4713 58.8679C65.6794 54.16 61.544 51.3389 56.8137 49.9994C57.9488 53.1012 55.5472 57.0025 50.7402 56.5229L50.9811 54.4159C55.3866 54.892 56.3757 49.8111 52.5214 48.9903C51.7695 48.8695 50.9738 48.7629 50.1161 48.6776L49.7584 52.8987L45.707 52.721C42.2396 55.0128 44.1996 54.5722 38.5021 55.8655L39.2503 60.3851C43.1849 59.7597 45.1194 61.9484 44.8164 64.9331C46.3238 63.8245 48.2109 62.9504 49.7329 62.5276C50.1015 63.7499 49.9555 63.2844 50.3643 64.56C42.6411 67.0578 41.7688 72.7996 41.6702 73.5742C41.6702 73.5742 42.152 73.0874 42.6885 72.6433C42.6739 73.0661 42.8491 77.7988 44.5317 80.7088C44.8347 78.4881 44.2689 79.3622 47.4809 83.3417C48.3167 81.1281 49.4993 79.3942 50.8753 77.8521V77.8557Z"/>
-    <path d="M54.6566 78.2608C52.3645 81.3236 48.4043 88.3232 53.7113 91.8195L51.5761 96.2786C48.4992 96.2111 48.105 96.8009 47.3459 99.0678H52.6857L61.0513 85.3528C57.8284 82.8443 55.8319 80.2079 54.653 78.2608H54.6566Z"/>
-    <path d="M73.9319 81.3376L74.3005 79.9022L77.2716 68.2942L71.6178 65.9918H64.4093C61.6864 71.4316 58.1095 74.4233 56.3648 76.3277C56.3721 76.3668 56.3794 76.4059 56.3904 76.4485C57.6825 78.8149 60.7447 83.1604 66.9861 86.4221V88.2342L66.9824 96.2926C65.3911 96.3424 63.734 95.9622 62.9456 99.0676L68.2745 99.0783L70.3586 95.6637L70.4754 82.2721C71.6799 82.1335 73.8151 81.8066 73.8151 81.8066L73.9355 81.3412L73.9319 81.3376Z"/>
-    <path d="M79.3812 63.3732C79.7389 63.6148 80.0856 63.8848 80.4324 64.1762H84.4838L82.6807 63.0534L80.4068 61.6428L83.7866 56.7999L80.2535 53.3605C74.202 54.5117 72.6544 59.383 72.1653 61.753C75.6291 61.6464 77.6402 62.2042 79.3812 63.3767V63.3732Z"/>
-    <path d="M82.115 81.7036C80.9142 82.2259 79.3082 82.8228 77.3555 83.3238C77.4285 83.6045 77.5234 83.8923 77.6402 84.1766C78.8629 87.1718 82.3888 90.2915 85.1408 91.8477L82.9436 96.2571C80.7098 96.2571 79.571 96.3957 78.852 99.0676L84.1918 99.0889L88.8893 91.2543L89.2324 90.6788C85.7795 88.7103 83.0093 85.4237 82.1187 81.7036H82.115Z"/>
-    <path d="M85.3488 65.9883H81.5967C81.542 66.1376 82.7026 69.6836 76.9504 81.3129C77.0197 81.3129 80.2901 80.2079 81.7281 79.5221C81.7281 79.3729 81.6661 79.0389 81.6661 77.6852C84.9619 77.6852 83.3414 76.971 84.1444 80.7195C85.6919 88.2308 93.5612 91.2722 102.157 90.8849V96.2181C99.5434 96.2181 98.901 96.7298 98.1527 99.0642L103.489 99.089C104.785 96.9856 105.504 95.671 105.504 95.671C105.504 95.671 105.606 93.2691 105.606 88.2414C104.062 88.1988 101.054 87.6942 98.2659 85.0649C91.3311 78.5308 101.704 65.9883 85.3525 65.9883H85.3488Z"/>
-    <path d="M75.4429 83.697C74.1399 83.9671 73.5486 84.0523 73.4355 84.063C73.4355 84.063 72.9683 85.2817 72.4683 86.305L76.2131 85.6122C75.932 85.0827 75.7459 84.6137 75.6218 84.2478C75.5451 84.0168 75.4867 83.8285 75.4429 83.6935V83.697Z"/>
-    <path d="M103.682 64.4036V71.1225C103.682 71.3819 103.463 71.595 103.197 71.595H97.2584C97.3679 72.2915 97.4263 72.9879 97.4628 73.6665H103.197C104.635 73.6665 105.81 72.526 105.81 71.1225V64.4036C105.81 64.1442 106.025 63.9346 106.292 63.9346H112.055V61.8631H106.292C104.854 61.8631 103.682 63.0036 103.682 64.4036Z"/>
-    </g>
-  </symbol>
-</svg>
-
-<!-- ============ PORTADA ============ -->
-<section class="cover" id="inicio">
+<!-- PORTADA -->
+<section class="cover black" id="inicio">
   <div class="top">
-    <div><div class="rule"></div><b>Para: <span data-k="cliente"></span></b><br>(<span data-k="fecha"></span>)</div>
-    <div><div class="rule"></div><b>Project Inquires:</b><br><a href="mailto:margarita@omonimo.art">margarita@omonimo.art</a><br>(+57) 305-224-2741</div>
-    <div class="r"><div class="rule"></div><b>Omónimo Design House ®</b><br>Cra. 30 # 4 A - 45 | Edificio Forever W&amp;L - Oficina 306<br>El Poblado, Medellín</div>
+    <div><div class="r"></div><b>Para: <span data-k="cliente"></span></b><br>(<span data-k="fecha"></span>)</div>
+    <div><div class="r"></div><b>Project Inquires:</b><br>margarita@omonimo.art<br>(+57) 305-224-2741</div>
+    <div class="end"><div class="r"></div><b>Omónimo Design House ®</b><br>Cra. 30 # 4 A - 45 | Edificio Forever W&amp;L - Oficina 306<br>El Poblado, Medellín</div>
   </div>
   <div class="mid">
-    <svg class="seal" viewBox="0 0 151 147" aria-hidden="true"><use href="#seal"/></svg>
-    <div>
-      <h1 class="thin split">Propuesta.</h1>
-      <div class="sub">[ BRANDING ]</div>
+    <h1 class="rv">Propuesta.</h1>
+    <div class="sub rv">[ BRANDING ]</div>
+  </div>
+</section>
+
+<!-- INTRODUCCIÓN -->
+<section class="frame">
+  <div class="hd"><div><div class="r"></div><div class="meta">Omónimo®<br>Propuesta de Branding</div></div><div><div class="r"></div></div></div>
+  <div class="intro-wrap">
+    <aside class="rv">
+      <p>En nuestra casa conviven varias disciplinas bajo el mismo criterio. Lo necesario para sostener y crecer una marca en el tiempo.</p>
+      <ul><li>MARCA</li><li>IMPRESOS</li><li>REDES</li><li>DIGITAL</li><li>ESPACIOS</li><li>AUDIOVISUAL</li><li>ESTRATEGIA</li></ul>
+    </aside>
+    <p class="statement rv">Omónimo es una casa de diseño especializada en branding con sede en Medellín, Colombia.</p>
+  </div>
+</section>
+
+<!-- ÍNDICE -->
+<section class="frame">
+  <div class="hd"><div><div class="r"></div><div class="meta">Omónimo®<br>Propuesta de Branding</div></div><div><div class="r"></div><div class="tag">Índice</div></div></div>
+  <div class="body index">
+    <a class="rv" href="#proceso"><small>01</small><span>Paso a paso <i>↗</i></span></a>
+    <a class="rv" href="#cronograma"><small>02</small><span>Cronograma <i>↗</i></span></a>
+    <a class="rv" href="#inversion"><small>03</small><span>Inversión <i>↗</i></span></a>
+  </div>
+</section>
+
+<!-- DIVISOR PASO A PASO -->
+<section class="frame dark divider" id="proceso">
+  <div class="hd"><div><div class="r"></div><div class="meta">Omónimo®<br>Propuesta de Branding</div></div><div><div class="r"></div></div></div>
+  <div class="in"><p class="rv">Diez pasos para construir tu marca, desde la primera conversación hasta el lanzamiento.</p><h2 class="rv">Paso<br>a paso</h2></div>
+</section>
+
+<div id="steps"></div>
+
+<!-- DIVISOR CRONOGRAMA -->
+<section class="frame dark divider" id="cronograma">
+  <div class="hd"><div><div class="r"></div><div class="meta">Omónimo®<br>Propuesta de Branding</div></div><div><div class="r"></div></div></div>
+  <div class="in"><p class="rv">Cuánto tiempo toma construir tu marca, según el plan que elijas.</p><h2 class="rv">Crono<br>grama.</h2></div>
+</section>
+
+<section class="frame">
+  <div class="hd"><div><div class="r"></div><div class="meta">Omónimo®<br>Propuesta de Branding</div></div><div><div class="r"></div><div class="tag">Cronograma estimado</div></div></div>
+  <div class="body">
+    <div class="tabs" data-group="plan"></div>
+    <div class="dur rv"><strong id="durTxt"></strong><span id="durSub"></span></div>
+    <div class="gantt rv" id="gantt"></div>
+    <div class="legend"><span><i class="b"></i>Duración de cada fase</span><span><i></i>Pagos, según la forma de pago del simulador</span></div>
+    <p class="fine">Tiempos estimados. Pueden variar según la velocidad de respuesta en cada revisión.</p>
+  </div>
+</section>
+
+<!-- DIVISOR INVERSIÓN -->
+<section class="frame dark divider" id="inversion">
+  <div class="hd"><div><div class="r"></div><div class="meta">Omónimo®<br>Propuesta de Branding</div></div><div><div class="r"></div></div></div>
+  <div class="in"><p class="rv">Condiciones de pago y los tres planes sugeridos para ti.</p><h2 class="rv">Inver<br>sión.</h2></div>
+</section>
+
+<div id="plans"></div>
+
+<!-- SIMULADOR -->
+<section class="frame sim" id="simulador">
+  <div class="hd"><div><div class="r"></div><div class="meta">Omónimo®<br>Propuesta de Branding</div></div><div><div class="r"></div><div class="tag">Simulador</div></div></div>
+  <div class="body">
+    <h2 class="rv">¿Cuándo<br>pagas?</h2>
+    <p class="lead rv">Elige tu plan y la forma de pago. El total siempre queda cancelado con la entrega de la identidad gráfica.</p>
+    <div class="ctl"><div class="label">Plan</div><div class="tabs" data-group="plan"></div></div>
+    <div class="ctl"><div class="label">Forma de pago</div><div class="tabs" data-group="pago"></div></div>
+    <div class="ctl opts">
+      <div><div class="label">Moneda</div><div class="tabs" data-group="moneda"></div></div>
+      <label class="chk"><input type="checkbox" id="iva"> Incluir IVA (19%)</label>
     </div>
-  </div>
-  <div class="scroll"><i></i>DESLIZA</div>
-</section>
-
-<!-- ============ INTRO ============ -->
-<section class="intro wrap">
-  <div class="head"><div><div class="rule l"></div></div><div><div class="rule"></div></div></div>
-  <div class="grid">
-    <div class="meta" style="font-size:14px;font-weight:600;padding-top:14px">Omónimo®<br>Propuesta de Branding</div>
-    <p class="statement split">Omónimo es una casa de diseño especializada en branding con sede en Medellín, Colombia.</p>
-  </div>
-  <div class="grid">
-    <p class="lead rv">En nuestra casa conviven varias disciplinas bajo el mismo criterio. Lo necesario para sostener y crecer una marca en el tiempo.</p>
-    <div class="disc rv"><span>MARCA</span><span>IMPRESOS</span><span>REDES</span><span>DIGITAL</span><span>ESPACIOS</span><span>AUDIOVISUAL</span><span>ESTRATEGIA</span></div>
+    <div class="result" id="result" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- ============ PROCESO ============ -->
-<section class="wrap" id="proceso">
-  <div class="head"><div><div class="rule l"></div><div class="meta" style="margin-top:14px">Omónimo®<br>Propuesta de Branding</div></div><div><div class="rule"></div></div></div>
-  <div class="divider">
-    <h2 class="thin split">Paso a paso</h2>
-    <p class="rv">Diez pasos para construir tu marca, desde la primera conversación hasta el lanzamiento.</p>
-  </div>
-  <div class="steps" id="steps"></div>
-</section>
-
-<!-- ============ INVERSIÓN ============ -->
-<section class="wrap" id="inversion">
-  <div class="head"><div><div class="rule l"></div><div class="meta" style="margin-top:14px">Omónimo®<br>Propuesta de Branding</div></div><div><div class="rule"></div></div></div>
-  <div class="divider">
-    <h2 class="thin split">Inversión.</h2>
-    <p class="rv">Condiciones de pago y los tres planes sugeridos para ti.</p>
-  </div>
-  <div class="plans" id="plans"></div>
-</section>
-
-<!-- ============ DICIEMBRE ============ -->
-<section class="promo" id="diciembre">
-  <div class="wrap">
-    <div class="head"><div><div class="rule l"></div><div class="meta" style="margin-top:14px">Omónimo®<br>Propuesta de Branding</div></div><div><div class="rule"></div><div class="tag" style="margin-top:12px">Promo diciembre</div></div></div>
-    <h2 class="thin split" data-k="promoTitulo"></h2>
-    <p class="lead rv">Si tomas tu plan en diciembre, tienes <b>10% de descuento</b> en cualquiera de los tres planes, antes del ajuste de precios del próximo año. Además, pagas por partes con cada entregable. El total queda cancelado con la entrega de la identidad gráfica, no con las piezas ni con lo demás.</p>
-    <div class="urg rv">
-      <div><div class="k">Hoy, en diciembre</div><div class="v">−10%</div></div>
-      <div><div class="k">Desde enero 2027</div><div class="v up">+10% a 15%</div></div>
-      <div><div class="k">Quedan para tomarlo</div><div class="v countdown" id="countdown">—</div></div>
-    </div>
-
-    <div class="sim rv" id="simulador">
-      <div>
-        <h3 class="thin">Simula tu plan.</h3>
-        <div class="ctl"><span class="eyebrow">Plan</span><div class="seg" id="segPlan"></div></div>
-        <div class="ctl"><span class="eyebrow">Forma de pago</span><div class="seg" id="segPay"></div></div>
-        <div class="ctl"><span class="eyebrow">Moneda</span><div class="seg" id="segCur"><button data-v="COP" class="on">Pesos COP</button><button data-v="USD">Dólares USD</button></div></div>
-        <label class="toggle"><input type="checkbox" id="iva"> Mostrar con IVA (19%)</label>
-      </div>
-      <div class="out" id="out" aria-live="polite"></div>
-    </div>
+<!-- AVISO -->
+<section class="frame">
+  <div class="hd"><div><div class="r"></div><div class="meta">Omónimo®<br>Propuesta de Branding</div></div><div><div class="r"></div></div></div>
+  <div class="body aviso">
+    <h2 class="rv">Aviso</h2>
+    <p class="rv">Esta propuesta contiene propiedad intelectual que se proporciona al destinatario únicamente para fines de evaluación. Está prohibida su implementación, uso, reproducción o distribución a terceros sin autorización previa por escrito, y puede constituir una infracción de propiedad intelectual, lo que podrá dar lugar a las acciones legales correspondientes.</p>
   </div>
 </section>
 
-<!-- ============ AVISO ============ -->
-<section class="legal wrap">
-  <div class="head"><div><div class="rule l"></div><div class="meta" style="margin-top:14px">Omónimo®<br>Propuesta de Branding</div></div><div><div class="rule"></div><div class="tag" style="margin-top:12px">Aviso</div></div></div>
-  <div class="grid"><div></div><p class="rv">Esta propuesta contiene propiedad intelectual que se proporciona al destinatario únicamente para fines de evaluación. Está prohibida su implementación, uso, reproducción o distribución a terceros sin autorización previa por escrito, y puede constituir una infracción de propiedad intelectual, lo que podrá dar lugar a las acciones legales correspondientes.</p></div>
-</section>
-
-<footer>
-  <div class="row">
-    <div><b>Para: <span data-k="cliente"></span></b><br>(<span data-k="fecha"></span>)</div>
-    <div><b>Project Inquires:</b><br><a href="mailto:margarita@omonimo.art">margarita@omonimo.art</a><br>(+57) 305-224-2741</div>
-    <div><b>Omónimo Design House ®</b><br>Cra. 30 # 4 A - 45 | Edificio Forever W&amp;L - Oficina 306<br>El Poblado, Medellín</div>
+<!-- CIERRE -->
+<section class="cover black closing">
+  <div class="top">
+    <div><div class="r"></div><b>Para: <span data-k="cliente"></span></b><br>(<span data-k="fecha"></span>)</div>
+    <div><div class="r"></div><b>Project Inquires:</b><br>margarita@omonimo.art<br>(+57) 305-224-2741</div>
+    <div class="end"><div class="r"></div><b>Omónimo Design House ®</b><br>Cra. 30 # 4 A - 45 | Edificio Forever W&amp;L - Oficina 306<br>El Poblado, Medellín</div>
   </div>
-  <div class="big thin split">Omónimo®</div>
-</footer>
+  <div class="word rv"><span>Omónimo<sup>®</sup></span></div>
+</section>
 
 <script>
 const C = window.COTIZACION;
 const STEPS = [
-  ["Reunión introductoria.","Comenzamos con una breve charla para conocernos y comprender plenamente el alcance y los objetivos del proyecto antes de profundizar.","Algunas cosas que nos gustaría saber",["¿Cómo nos encontraste?","¿Qué deberíamos saber de ti y de tu marca?","¿Por qué crees que necesitas una marca ahora?"]],
+  ["Reunión<br>introductoria.","Comenzamos con una breve charla para conocernos y comprender plenamente el alcance y los objetivos del proyecto antes de profundizar.","Algunas cosas que nos gustaría saber",["¿Cómo nos encontraste?","¿Qué deberíamos saber de ti y de tu marca?","¿Por qué crees que necesitas una marca ahora?"]],
   ["Propuesta.","Una vez que comprendamos tu concepto, estimaremos un presupuesto y un cronograma para tu revisión. Aquí obtendrás una visión clara del camino a seguir.","La propuesta incluye",["Alcance del proyecto","Cronograma","Inversión"]],
-  ["Contrato y depósito.","Tras la aprobación de la propuesta, firmamos un contrato y realizas el primer pago. Con la promoción de diciembre, el saldo se paga por partes con cada entregable y queda cancelado en su totalidad con la entrega de la identidad gráfica (Paso 08).","Recibirás un e-mail con",["Contrato digital para firmar.","Factura del primer pago."]],
+  ["Contrato<br>y depósito.","Tras la aprobación de la propuesta, firmamos un contrato y realizas el primer pago. El saldo se paga según la forma de pago que elijas y queda cancelado en su totalidad con la entrega de la identidad gráfica (Paso 08).","Recibirás un e-mail con",["Contrato digital para firmar.","Factura del primer pago."]],
   ["Workshop.","Es un taller informal, con el objetivo de escuchar a los participantes clave del proyecto para comprender profundamente la marca: perspectivas individuales, necesidades, gustos, disgustos, objetivos y expectativas para nuestra colaboración.","Estamos interesados en entender",["¿Por qué empezaste el proyecto?","¿Qué problema crees que estás resolviendo?","¿Quiénes son tus competidores principales?"]],
   ["ADN.","En esta etapa profundizamos en el núcleo de tu marca examinando su marco psicológico. Esto incluye ejercicios que revelan tanto rasgos conscientes como subconscientes, dando forma a la personalidad y estilo de comunicación del proyecto.","Lo que verás en este entregable",["Esencia de marca","Círculo de oro","Comunicación arquetípica"]],
   ["Benchmarking.","Es un proceso detallado de recopilación de datos que nos ayuda a identificar oportunidades y asegurar que cada elección que tomemos esté alineada con nuestros objetivos de marca.","Lo que verás en este entregable",["Análisis gráfico de competidores","Análisis estratégico de competidores","Análisis de tendencias del mercado"]],
   ["Naming.","Nos enfocaremos en crear el nombre de marca perfecto, legalmente viable, que se ajuste, se sienta bien y refleje la personalidad de tu marca. Si ya tienes un nombre en mente, ofrecemos una consulta de propiedad intelectual con nuestro abogado comercial.","Lo que verás en este entregable",["Naming shortlist","Propuesta de dominio y username para redes sociales","Storytelling"]],
-  ["Identidad gráfica.","Crearemos la identidad visual de tu proyecto, incluyendo logotipos, colores, recursos visuales y tipografías, asegurando flexibilidad y solidez. Diseñamos diversas piezas para mostrar la marca en diferentes aplicaciones.","Lo que verás en este entregable",["Kit de herramientas estratégicas","Lenguaje visual"]],
+  ["Identidad<br>gráfica.","Crearemos la identidad visual de tu proyecto, incluyendo logotipos, colores, recursos visuales y tipografías, asegurando flexibilidad y solidez. Diseñamos diversas piezas para mostrar la marca en diferentes aplicaciones.","Lo que verás en este entregable",["Kit de herramientas estratégicas","Lenguaje visual"]],
   ["Revisión.","El paquete completo de branding incluye dos rondas de revisiones. Esto significa que verás los diseños iniciales y podrás solicitar cambios dos veces si es necesario. Las revisiones adicionales tendrán un costo extra para asegurar que los comentarios sean claros y concisos.","Antes de enviar modificaciones, considera",["Permitirte al menos una semana para reflexionar.","Asegurarte de que todos los interesados en el proyecto revisen.","Las preferencias personales pueden no alinearse con las necesidades del público."]],
   ["Entrega.","Con los ajustes finales aprobados, cerramos el proyecto. Entregamos todos los archivos de la marca en formato editable, junto a un brandbook que condensa el sistema completo: usos, aplicaciones y lineamientos.","Dos caminos posibles",["Con el paquete de Social Media: iniciamos la estrategia e implementación en redes sociales.","Sin el paquete de Social Media: la marca queda en tus manos lista para operar."]]
 ];
@@ -328,99 +349,111 @@ const pad = n => String(n).padStart(2,"0");
 const cop = v => "$" + Math.round(v).toLocaleString("es-CO");
 const usd = v => "US$" + Math.round(v).toLocaleString("en-US");
 const net = p => Math.round(p.precio * (1 - C.descuento));
+const HD = tag => `<div class="hd"><div><div class="r"></div><div class="meta">Omónimo®<br>Propuesta de Branding</div></div><div><div class="r"></div>${tag?`<div class="tag">${tag}</div>`:""}</div></div>`;
 
 document.querySelectorAll("[data-k]").forEach(el => el.textContent = C[el.dataset.k]);
 
 $("#steps").innerHTML = STEPS.map((s,i)=>`
-  <article class="step rv">
-    <div class="num thin">${pad(i+1)}</div>
-    <div><h3>${s[0]}</h3><p>${s[1]}</p></div>
-    <div><div class="eyebrow label">${s[2]}</div><ul>${s[3].map((x,j)=>`<li><b>${pad(j+1)}</b>${x}</li>`).join("")}</ul></div>
-  </article>`).join("");
+  <section class="frame step">${HD("")}
+    <div class="body">
+      <div class="num rv">${pad(i+1)}</div>
+      <h3 class="rv">${s[0]}</h3>
+      <p class="desc rv">${s[1]}</p>
+      <div class="label rv">${s[2]}</div>
+      <ul class="items rv">${s[3].map((x,j)=>`<li><b>${pad(j+1)}</b><span>${x}</span></li>`).join("")}</ul>
+    </div>
+  </section>`).join("");
 
 $("#plans").innerHTML = C.planes.map(p=>`
-  <article class="plan rv ${p.destacado?"star":""}">
-    ${p.destacado?'<span class="badge">RECOMENDADO</span>':""}
-    <div class="eyebrow">${p.n}</div>
-    <h3 class="thin">${p.nombre.replace(" ","<br>")}</h3>
-    <p class="desc">${p.desc}</p>
-    <div class="price">
-      ${C.descuento?`<div class="old">Antes <s>${cop(p.precio)}</s></div>`:""}
-      <div class="now">${cop(net(p))}<small>COP+IVA</small></div>
+  <section class="frame plan" id="plan-${p.id}">${HD(p.n)}
+    <div class="body grid">
+      <div>
+        <h3 class="rv">${p.nombre.replace(" ","<br>")}.</h3>
+        <p class="pdesc rv">${p.desc}</p>
+        ${C.descuento?`<div class="old rv">Antes <s>${cop(p.precio)}</s></div>`:""}
+        <div class="price rv">${cop(net(p))}<sup>COP+IVA</sup>${p.recomendado?'<span class="rec">RECOMENDADO</span>':""}</div>
+        ${C.descuento?`<span class="save rv">Ahorras ${cop(p.precio-net(p))} en diciembre</span><p class="note rv">${C.descuentoNota}</p>`:""}
+        <div><a class="cta rv" href="#simulador" data-pick="${p.id}">Ver cuándo pagas <i>↓</i></a></div>
+      </div>
+      <div>
+        <span class="pill rv">Incluye</span>
+        <ul class="inc rv">${p.incluye.map(x=>`<li class="${x.endsWith(":")?"lead":""}">${x}</li>`).join("")}</ul>
+      </div>
     </div>
-    ${C.descuento?`<span class="save">Ahorras ${cop(p.precio-net(p))} en diciembre</span>`:""}
-    <ul>${p.incluye.map(x=>`<li class="${x.endsWith(":")?"note":""}">${x}</li>`).join("")}</ul>
-    <button class="pick" data-plan="${p.id}">Simular este plan →</button>
-  </article>`).join("");
+  </section>`).join("");
 
-/* ---------- simulador ---------- */
-const st = { plan: (C.planes.find(p=>p.destacado)||C.planes[0]).id, pay: "hitos", cur: "COP", iva: false };
-function seg(el, items, key){
-  el.innerHTML = items.map(([v,l])=>`<button data-v="${v}" class="${String(st[key])===String(v)?"on":""}">${l}</button>`).join("");
-  el.onclick = e => { const b = e.target.closest("button"); if(!b) return; st[key] = b.dataset.v; render(); };
+const st = { plan: C.planInicial || C.planes[0].id, pago: "2", moneda: "COP", iva: false };
+
+function pagos(p){
+  const last = p.entregables[p.entregables.length-1];
+  if (st.pago === "2") return [ ["Al iniciar","Firma del contrato",0,.5], ["Al entregar la marca",last[0],last[1],.5] ];
+  if (st.pago === "3") { const m = p.entregables.find(e=>e[0]===p.mitad);
+    return [ ["Al iniciar","Firma del contrato",0,1/3], ["A mitad del proceso",m[0],m[1],1/3], ["Al entregar la marca",last[0],last[1],1/3] ]; }
+  return p.entregables.map((e,i)=>[ i===0?"Al iniciar":(i===p.entregables.length-1?"Al entregar la marca":"Con el entregable"), e[0], e[1], 1/p.entregables.length ]);
 }
+function amounts(total, parts){
+  const usdMode = st.moneda==="USD";
+  const T = usdMode ? total / C.tasaUSD : total;
+  const r = v => usdMode ? Math.round(v) : Math.round(v/1000)*1000;
+  const out = parts.map(x => r(T * x[3]));
+  out[out.length-1] = Math.round(T) - out.slice(0,-1).reduce((a,b)=>a+b,0);
+  return out;
+}
+function tabs(group, items){
+  document.querySelectorAll(`.tabs[data-group="${group}"]`).forEach(el=>{
+    el.innerHTML = items.map(([v,l])=>`<button data-v="${v}" class="${st[group]===v?"on":""}">${l}</button>`).join("");
+    el.onclick = e => { const b = e.target.closest("button"); if(!b) return; st[group] = b.dataset.v; render(); };
+  });
+}
+const semana = w => `Semana ${String(w).replace(".",",")}`;
+
 function render(){
   const p = C.planes.find(x=>x.id===st.plan);
-  seg($("#segPlan"), C.planes.map(x=>[x.id,x.nombre]), "plan");
-  seg($("#segPay"), [["hitos",`Por entregables (${p.hitos.length})`],["3","3 cuotas"],["4","4 cuotas"],["5","5 cuotas"],["6","6 cuotas"]], "pay");
-  seg($("#segCur"), [["COP","Pesos COP"],["USD","Dólares USD"]], "cur");
+  tabs("plan", C.planes.map(x=>[x.id,x.nombre]));
+  tabs("pago", [["2","2 pagos"],["3","3 pagos"],["ent",`Por entregable (${p.entregables.length})`]]);
+  tabs("moneda", [["COP","Pesos COP"],["USD","Dólares USD"]]);
+  const parts = pagos(p);
+
+  /* cronograma */
+  $("#durTxt").textContent = p.duracion;
+  $("#durSub").textContent = p.id==="partner" ? "La marca se entrega a los 2 meses. Luego seguimos contigo con el lanzamiento y la consultoría creativa." : `${p.semanas} semanas, desde el workshop hasta la entrega de la marca.`;
+  const W = p.semanas, pct = w => (w/W*100)+"%";
+  const ticks = []; const step = W>8?2:1; for(let w=0; w<=W; w+=step) ticks.push(`<i style="left:${pct(w)}">S${w}</i>`);
+  const g = $("#gantt"); const wasIn = g.classList.contains("in"); g.classList.remove("in");
+  g.innerHTML = `
+    <div class="g-axis"><div>FASE</div><div class="ticks">${ticks.join("")}</div></div>
+    ${p.fases.map((f,i)=>`<div class="g-row"><div class="name">${f[0]}</div><div class="track"><span class="bar" style="left:${pct(f[1])};width:${pct(f[2]-f[1])};transition-delay:${i*70}ms"></span></div></div>`).join("")}
+    <div class="g-row g-pay"><div class="name">Pagos</div><div class="track">${parts.map(x=>`<span class="pay" style="left:${pct(x[2])}" title="${x[1]}"></span>`).join("")}</div></div>`;
+  if (wasIn) { void g.offsetWidth; g.classList.add("in"); }
+
+  /* simulador */
   const mult = st.iva ? 1 + C.iva : 1;
-  const conv = v => st.cur==="USD" ? v / C.tasaUSD : v;
-  const fmt = v => st.cur==="USD" ? usd(conv(v)) : cop(v);
   const total = net(p) * mult, before = p.precio * mult;
-  const n = st.pay==="hitos" ? p.hitos.length : +st.pay;
-  const labels = st.pay==="hitos" ? p.hitos : Array.from({length:n},(_,i)=> i===0 ? "Firma del contrato" : (i===n-1 ? "Entrega Identidad gráfica" : `Cuota ${i+1}`));
-  // cuotas redondeadas; la última absorbe la diferencia
-  const unit = st.cur==="USD" ? Math.round(conv(total)/n) : Math.round(total/n/1000)*1000;
-  const amounts = Array.from({length:n},(_,i)=> i<n-1 ? unit : (st.cur==="USD" ? Math.round(conv(total)) : Math.round(total)) - unit*(n-1));
-  const show = v => st.cur==="USD" ? usd(v) : cop(v);
-  const suf = (st.cur==="USD"?" USD":" COP") + (st.iva?" IVA incl.":" + IVA");
-  $("#out").innerHTML = `
-    <div class="total">
-      <div><div class="eyebrow" style="margin-bottom:10px">${p.nombre}</div><div class="big">${fmt(total)}</div></div>
-      <div class="small">${C.descuento?`Antes <s>${fmt(before)}</s><br>`:""}${suf.trim()}</div>
+  const fmt = v => st.moneda==="USD" ? usd(v) : cop(v);
+  const conv = v => st.moneda==="USD" ? v / C.tasaUSD : v;
+  const am = amounts(total, parts);
+  $("#result").innerHTML = `
+    <div class="tot">
+      <div><div class="label" style="margin-bottom:12px">${p.nombre}</div><div class="big">${fmt(conv(total))}</div></div>
+      <div class="side">${C.descuento?`Antes <s>${fmt(conv(before))}</s><br>`:""}${st.moneda}${st.iva?" · IVA incluido":" + IVA"}<br>${parts.length} pagos</div>
     </div>
-    <div class="cuota">${n} pagos de ${show(unit)}${st.pay==="hitos"?", uno con cada entregable":""}</div>
-    <ol>${labels.map((l,i)=>`<li class="${i===n-1?"last":""}" style="animation-delay:${i*60}ms"><b>${pad(i+1)}</b><span>${l}</span><span class="amt">${show(amounts[i])}</span></li>`).join("")}</ol>
-    <p class="fine">El total queda cancelado con la entrega de la identidad gráfica. ${st.pay!=="hitos"?"Las cuotas se reparten entre la firma del contrato y esa entrega. ":""}${st.cur==="USD"?C.tasaNota+" ":""}${C.promoValidez}</p>`;
+    <ol class="rows">${parts.map((x,i)=>`<li style="animation-delay:${i*50}ms"><b>${pad(i+1)}</b><span class="h">${x[0]}<small>${x[1]}</small></span><span class="w">${semana(x[2])}</span><span class="a">${fmt(am[i])}</span></li>`).join("")}</ol>
+    <p class="fine">${st.pago==="2"?"50% al iniciar y 50% con la entrega de la identidad gráfica. ":""}${st.pago==="3"?`Un tercio al iniciar, un tercio con la entrega de ${p.mitad.replace("Entrega ","")} y un tercio con la entrega de la identidad gráfica. `:""}${st.pago==="ent"?"Un pago igual al firmar y con cada entregable. ":""}${st.moneda==="USD"?C.tasaNota+" ":""}Las semanas son estimadas y siguen el cronograma.</p>`;
 }
 $("#iva").onchange = e => { st.iva = e.target.checked; render(); };
-document.addEventListener("click", e => { const b = e.target.closest(".pick"); if(!b) return; st.plan = b.dataset.plan; render(); $("#simulador").scrollIntoView({behavior:"smooth", block:"start"}); });
+document.addEventListener("click", e => { const a = e.target.closest("[data-pick]"); if (a) { st.plan = a.dataset.pick; render(); } });
 render();
 
-/* ---------- cuenta regresiva a fin de diciembre ---------- */
-(function(){
-  const end = new Date("2026-12-31T23:59:59-05:00");
-  const el = $("#countdown");
-  function tick(){
-    const ms = end - new Date();
-    if (ms <= 0) { el.textContent = "Terminó"; return; }
-    const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24;
-    el.innerHTML = `<span>${d}</span><small style="font-size:.4em">días</small> <span>${h}</span><small style="font-size:.4em">h</small>`;
-  }
-  tick(); setInterval(tick, 60000);
-})();
+/* menú */
+const btn = $("#menuBtn"), ov = $("#overlay");
+const toggle = open => { ov.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "CERRAR" : "MENÚ"; document.body.style.overflow = open ? "hidden" : ""; };
+btn.onclick = () => toggle(!ov.classList.contains("open"));
+ov.addEventListener("click", e => { if (e.target.closest("a")) toggle(false); });
+addEventListener("keydown", e => { if (e.key==="Escape") toggle(false); });
 
-/* ---------- animaciones ---------- */
-document.querySelectorAll(".split").forEach(el => {
-  if (!el.textContent.trim()) return;
-  el.innerHTML = el.textContent.trim().split(" ").map(w=>`<span class="w"><span>${w}</span></span>`).join(" ");
-  el.querySelectorAll(".w>span").forEach((s,i)=> s.style.transitionDelay = (i*70)+"ms");
-});
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.15, rootMargin:"0px 0px -8% 0px"});
-document.querySelectorAll(".rv,.split").forEach(el => io.observe(el));
-
-/* ---------- menú activo + progreso ---------- */
-const nav = $("#nav"), links = [...nav.querySelectorAll("a[href^='#']:not(.logo)")];
-const secs = links.map(a => document.querySelector(a.getAttribute("href")));
-function onScroll(){
-  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
-  $("#progress").style.width = (y/h*100)+"%";
-  nav.classList.toggle("hide", y < innerHeight*0.6);
-  let cur = -1; secs.forEach((s,i)=>{ if (s.getBoundingClientRect().top < innerHeight*0.4) cur = i; });
-  links.forEach((a,i)=> a.classList.toggle("on", i===cur));
-}
-addEventListener("scroll", onScroll, {passive:true}); onScroll();
+/* aparición suave */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
 </script>
 </body>
 </html>
