@@ -16,3 +16,6 @@ La raíz no lista las cotizaciones, para que un cliente no vea las de otros.
 - 2 pagos: 50% al iniciar y 50% con la entrega de la identidad gráfica.
 - 3 pagos: inicio, mitad (Benchmarking, o Naming si el plan no tiene benchmarking) y entrega de la marca.
 - Por entregable: un pago igual con la firma y con cada entregable.
+
+## Estructura de la página
+Portada, introducción, índice, paso a paso, inversión (tres planes en tarjetas), cronograma con los pagos marcados según la forma de pago, simulador (plan, forma de pago, COP/USD, IVA), aviso y cierre. Menú flotante arriba y animaciones de deslizamiento.
