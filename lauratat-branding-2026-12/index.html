@@ -28,23 +28,23 @@ window.COTIZACION = {
       incluye: ["Workshop", "ADN de marca", "Naming", "Identidad gráfica completa", "1 ronda de revisiones", "2 piezas gráficas para producción", "Brandbook"],
       duracion: "1,5 meses", semanas: 6,
       fases: [ ["Workshop",0,1], ["ADN de marca",1,2], ["Naming",2,3], ["Identidad gráfica",3,5], ["Revisión",5,6] ],
-      // hitos de pago: [nombre, semana]
-      entregables: [ ["Firma del contrato",0], ["Entrega ADN de marca",2], ["Entrega Naming",3], ["Entrega Identidad gráfica",5] ],
-      mitad: "Entrega Naming" },
+      // pagos: [momento del pago, semana estimada (solo ubica el punto en el cronograma)]
+      entregables: [ ["Al firmar el contrato",0], ["Al entregar el ADN de marca",2], ["Al entregar el Naming",3], ["Al entregar la identidad gráfica",5] ],
+      mitad: "Al entregar el Naming" },
     { id: "full", n: "Plan 2", nombre: "Full Branding", precio: 11400000, recomendado: true,
       desc: "Una identidad poderosa para destacar y competir. Perfecto para negocios que necesitan una marca robusta, con una posición clara en el mercado.",
       incluye: ["Workshop", "ADN de marca", "Benchmarking", "Naming", "Identidad gráfica completa", "2 rondas de revisiones", "4 piezas gráficas para producción"],
       duracion: "2 meses", semanas: 8,
       fases: [ ["Workshop",0,1], ["ADN de marca",1,2], ["Benchmarking",2,3.5], ["Naming",3.5,4.5], ["Identidad gráfica",4.5,7], ["Revisiones",7,8] ],
-      entregables: [ ["Firma del contrato",0], ["Entrega ADN de marca",2], ["Entrega Benchmarking",3.5], ["Entrega Naming",4.5], ["Entrega Identidad gráfica",7] ],
-      mitad: "Entrega Benchmarking" },
+      entregables: [ ["Al firmar el contrato",0], ["Al entregar el ADN de marca",2], ["Al entregar el Benchmarking",3.5], ["Al entregar el Naming",4.5], ["Al entregar la identidad gráfica",7] ],
+      mitad: "Al entregar el Benchmarking" },
     { id: "partner", n: "Plan 3", nombre: "Branding Partner", precio: 14900000,
       desc: "Nuestro plan premium: tu marca no solo se presenta al mercado, crece contigo. Este plan convierte tu inversión en una alianza de crecimiento continuo, asegurando que tu marca evolucione, se adapte y se mantenga relevante en el tiempo.",
       incluye: ["Todo lo incluido en Branding Lite y Full Branding, más:", "Content playbook", "Estrategia de lanzamiento", "8 piezas gráficas para producción", "Consultoría creativa x 2 meses", "20% de descuento en un servicio adicional"],
       duracion: "3 a 4 meses", semanas: 16,
       fases: [ ["Workshop",0,1], ["ADN de marca",1,2], ["Benchmarking",2,3.5], ["Naming",3.5,4.5], ["Identidad gráfica",4.5,7], ["Revisiones",7,8], ["Content playbook y lanzamiento",8,10], ["Consultoría creativa",8,16] ],
-      entregables: [ ["Firma del contrato",0], ["Entrega ADN de marca",2], ["Entrega Benchmarking",3.5], ["Entrega Naming",4.5], ["Entrega Identidad gráfica",7] ],
-      mitad: "Entrega Benchmarking" }
+      entregables: [ ["Al firmar el contrato",0], ["Al entregar el ADN de marca",2], ["Al entregar el Benchmarking",3.5], ["Al entregar el Naming",4.5], ["Al entregar la identidad gráfica",7] ],
+      mitad: "Al entregar el Benchmarking" }
   ]
 };
 </script>
@@ -168,8 +168,8 @@ section{position:relative}
 .gantt.in .pay{transform:translate(-50%,-50%) scale(1)}
 .paylist{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:max(20px,calc(36 * var(--u)))}
 .paylist li{background:rgba(255,255,255,.6);border:1px solid var(--soft);border-radius:22px;padding:20px 22px;opacity:0;transform:translateY(10px);animation:rise .55s var(--ease) forwards}
-.paylist .k{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-.paylist .k i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;letter-spacing:0;font-size:12px}
+.paylist .k{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.3}
+.paylist .k i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;letter-spacing:0;font-size:12px}
 .paylist .v{font-size:clamp(26px,2.2vw,38px);font-weight:200;letter-spacing:-.03em;color:var(--dark);margin-top:12px;font-variant-numeric:tabular-nums}
 .paylist .h{font-size:14px;font-weight:300;margin-top:4px}
 .more{display:inline-block;margin-top:max(24px,calc(40 * var(--u)));font-size:max(14px,calc(20 * var(--u)));font-weight:300;border-bottom:1px solid var(--ink);padding-bottom:4px}
@@ -180,7 +180,7 @@ section{position:relative}
 .out li{align-items:baseline}
 
 /* ---------- SIMULADOR ---------- */
-.promo{background:var(--dark);color:#fff;border-radius:clamp(0px,3vw,40px);margin:0 clamp(0px,1.4vw,24px);padding:0 0 80px}
+.promo{background:var(--dark);color:#fff;border-radius:clamp(0px,3vw,40px);margin:0 clamp(0px,1.4vw,24px) clamp(30px,4vw,70px);padding:0 0 80px}
 .promo .head{color:rgba(255,255,255,.7)}
 .promo h2{font-size:clamp(58px,15vw,280px);color:#fff;padding:80px 0 24px}
 .promo .lead{font-size:clamp(18px,1.6vw,24px);font-weight:300;max-width:860px;color:rgba(255,255,255,.8);margin-bottom:48px}
@@ -236,7 +236,6 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
   <a href="#proceso">Paso a paso</a>
   <a href="#inversion">Inversión</a>
   <a href="#cronograma">Cronograma</a>
-  <a href="#simulador">Simulador</a>
 </nav>
 
 <!-- ============ PORTADA ============ -->
@@ -288,6 +287,25 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
   <div class="plans" id="plans"></div>
 </section>
 
+<!-- ============ SIMULADOR ============ -->
+<section class="promo" id="simulador">
+  <div class="wrap">
+    <div class="head"><div><div class="rule l"></div><div class="meta" style="margin-top:14px">Omónimo®<br>Propuesta de Branding</div></div><div><div class="rule"></div><div class="tag" style="margin-top:12px">Inversión · Simulador</div></div></div>
+    <h2 class="thin split">Simulador.</h2>
+    <p class="lead rv">Elige tu plan, la forma de pago y la moneda. El total siempre queda cancelado con la entrega de la identidad gráfica.</p>
+    <div class="sim rv">
+      <div>
+        <h3 class="thin">Simula tu plan.</h3>
+        <div class="ctl"><span class="eyebrow">Plan</span><div class="seg" data-group="plan"></div></div>
+        <div class="ctl"><span class="eyebrow">Forma de pago</span><div class="seg" data-group="pago"></div></div>
+        <div class="ctl"><span class="eyebrow">Moneda</span><div class="seg" data-group="moneda"></div></div>
+        <label class="toggle"><input type="checkbox" id="iva"> Mostrar con IVA (19%)</label>
+      </div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CRONOGRAMA ============ -->
 <section class="wrap" id="cronograma">
   <div class="head"><div><div class="rule l"></div><div class="meta" style="margin-top:14px">Omónimo®<br>Propuesta de Branding</div></div><div><div class="rule"></div></div></div>
@@ -304,26 +322,6 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
     <div class="gantt rv" id="gantt"></div>
     <ol class="paylist" id="paylist" aria-live="polite"></ol>
     <p class="fine" id="cronoNote"></p>
-    <a class="more" href="#simulador" style="text-decoration:none">Simular en dólares o con IVA ↓</a>
-  </div>
-</section>
-
-<!-- ============ SIMULADOR ============ -->
-<section class="promo" id="simulador">
-  <div class="wrap">
-    <div class="head"><div><div class="rule l"></div><div class="meta" style="margin-top:14px">Omónimo®<br>Propuesta de Branding</div></div><div><div class="rule"></div><div class="tag" style="margin-top:12px">Simulador</div></div></div>
-    <h2 class="thin split">Simulador.</h2>
-    <p class="lead rv">Elige tu plan, la forma de pago y la moneda. El total siempre queda cancelado con la entrega de la identidad gráfica.</p>
-    <div class="sim rv">
-      <div>
-        <h3 class="thin">Simula tu plan.</h3>
-        <div class="ctl"><span class="eyebrow">Plan</span><div class="seg" data-group="plan"></div></div>
-        <div class="ctl"><span class="eyebrow">Forma de pago</span><div class="seg" data-group="pago"></div></div>
-        <div class="ctl"><span class="eyebrow">Moneda</span><div class="seg" data-group="moneda"></div></div>
-        <label class="toggle"><input type="checkbox" id="iva"> Mostrar con IVA (19%)</label>
-      </div>
-      <div class="out" id="out" aria-live="polite"></div>
-    </div>
   </div>
 </section>
 
@@ -384,18 +382,19 @@ $("#plans").innerHTML = C.planes.map(p=>`
     </div>
     ${C.descuento?`<span class="save">Ahorras ${cop(p.precio-net(p))} en diciembre</span>`:""}
     <ul>${p.incluye.map(x=>`<li class="${x.endsWith(":")?"note":""}">${x}</li>`).join("")}</ul>
-    <button class="pick" data-pick="${p.id}">Ver cuándo pagas →</button>
+    <button class="pick" data-pick="${p.id}">Simular este plan →</button>
   </article>`).join("");
 
 /* ---------- cronograma y simulador ---------- */
 const st = { plan: C.planInicial || C.planes[0].id, pago: "2", moneda: "COP", iva: false };
 
 function pagos(p){
-  const last = p.entregables[p.entregables.length-1];
-  if (st.pago === "2") return [ ["Al iniciar","Firma del contrato",0,.5], ["Al entregar la marca",last[0],last[1],.5] ];
-  if (st.pago === "3") { const m = p.entregables.find(e=>e[0]===p.mitad);
-    return [ ["Al iniciar","Firma del contrato",0,1/3], ["A mitad del proceso",m[0],m[1],1/3], ["Al entregar la marca",last[0],last[1],1/3] ]; }
-  return p.entregables.map((e,i)=>[ i===0?"Al iniciar":(i===p.entregables.length-1?"Al entregar la marca":"Con el entregable"), e[0], e[1], 1/p.entregables.length ]);
+  // [momento, detalle, semana para ubicarlo en el cronograma, fracción]
+  const E = p.entregables, last = E[E.length-1];
+  if (st.pago === "2") return [ [E[0][0],"50% del total",0,.5], [last[0],"50% del total",last[1],.5] ];
+  if (st.pago === "3") { const m = E.find(e=>e[0]===p.mitad);
+    return [ [E[0][0],"Un tercio del total",0,1/3], [m[0],"Un tercio del total",m[1],1/3], [last[0],"Un tercio del total",last[1],1/3] ]; }
+  return E.map((e,i)=>[ e[0], `Pago ${i+1} de ${E.length}`, e[1], 1/E.length ]);
 }
 function amounts(total, parts){
   const usdMode = st.moneda==="USD";
@@ -411,7 +410,7 @@ function seg(group, items){
     el.onclick = e => { const b = e.target.closest("button"); if(!b) return; st[group] = b.dataset.v; render(); };
   });
 }
-const semana = w => `Semana ${String(w).replace(".",",")}`;
+const low = t => t.charAt(0).toLowerCase() + t.slice(1);
 
 function render(){
   const p = C.planes.find(x=>x.id===st.plan);
@@ -425,9 +424,9 @@ function render(){
   const conv = v => st.moneda==="USD" ? v / C.tasaUSD : v;
   const am = amounts(total, parts);
   const suf = st.moneda + (st.iva ? " · IVA incluido" : " + IVA");
-  const como = (st.pago==="2"?"50% al iniciar y 50% con la entrega de la identidad gráfica. ":"") +
-    (st.pago==="3"?`Un tercio al iniciar, un tercio con la entrega de ${p.mitad.replace("Entrega ","")} y un tercio con la entrega de la identidad gráfica. `:"") +
-    (st.pago==="ent"?"Un pago igual al firmar y con cada entregable. ":"");
+  const como = (st.pago==="2"?"50% al firmar el contrato y 50% al entregar la identidad gráfica. ":"") +
+    (st.pago==="3"?`Tres pagos iguales: al firmar el contrato, ${low(p.mitad)} y al entregar la identidad gráfica. `:"") +
+    (st.pago==="ent"?"Un pago igual al firmar el contrato y con cada entregable. ":"");
 
   /* cronograma con pagos */
   $("#durTxt").textContent = p.duracion;
@@ -439,10 +438,10 @@ function render(){
   g.innerHTML = `
     <div class="g-axis"><div>FASE</div><div class="ticks">${ticks.join("")}</div></div>
     ${p.fases.map((f,i)=>`<div class="g-row"><div class="name">${f[0]}</div><div class="track">${lines}<span class="bar" style="left:${pct(f[1])};width:${pct(f[2]-f[1])};transition-delay:${i*70}ms"></span></div></div>`).join("")}
-    <div class="g-row g-pay"><div class="name">Pagos</div><div class="track">${lines}${parts.map((x,i)=>`<span class="pay" style="left:${pct(x[2])};transition-delay:${300+i*90}ms" title="${x[1]}">${i+1}</span>`).join("")}</div></div>`;
+    <div class="g-row g-pay"><div class="name">Pagos</div><div class="track">${lines}${parts.map((x,i)=>`<span class="pay" style="left:${pct(x[2])};transition-delay:${300+i*90}ms" title="${x[0]}">${i+1}</span>`).join("")}</div></div>`;
   if (wasIn) { void g.offsetWidth; g.classList.add("in"); }
-  $("#paylist").innerHTML = parts.map((x,i)=>`<li style="animation-delay:${i*70}ms"><div class="k"><i>${i+1}</i>${semana(x[2])}</div><div class="v">${fmt(am[i])}</div><div class="h">${x[0]} · ${x[1]}</div></li>`).join("");
-  $("#cronoNote").textContent = `${como}Valores en ${suf}. Tiempos estimados: pueden variar según la velocidad de respuesta en cada revisión.`;
+  $("#paylist").innerHTML = parts.map((x,i)=>`<li style="animation-delay:${i*70}ms"><div class="k"><i>${i+1}</i>${x[0]}</div><div class="v">${fmt(am[i])}</div><div class="h">${x[1]}</div></li>`).join("");
+  $("#cronoNote").textContent = `${como}Valores en ${suf}. Los pagos se hacen contra cada entrega, no en una fecha fija. Tiempos estimados: pueden variar según la velocidad de respuesta en cada revisión.`;
 
   /* simulador */
   const iguales = am.every(v=>v===am[0]);
@@ -452,11 +451,11 @@ function render(){
       <div class="small">${C.descuento?`Antes <s>${fmt(conv(before))}</s><br>`:""}${suf}</div>
     </div>
     <div class="cuota">${parts.length} pagos${iguales?` de ${fmt(am[0])}`:""} · ${p.duracion}</div>
-    <ol>${parts.map((x,i)=>`<li style="animation-delay:${i*60}ms"><b>${pad(i+1)}</b><span>${x[0]}<small>${x[1]} · ${semana(x[2])}</small></span><span class="amt">${fmt(am[i])}</span></li>`).join("")}</ol>
-    <p class="fine">${como}${st.moneda==="USD"?C.tasaNota+" ":""}Las semanas son estimadas y siguen el cronograma.</p>`;
+    <ol>${parts.map((x,i)=>`<li style="animation-delay:${i*60}ms"><b>${pad(i+1)}</b><span>${x[0]}<small>${x[1]}</small></span><span class="amt">${fmt(am[i])}</span></li>`).join("")}</ol>
+    <p class="fine">${como}${st.moneda==="USD"?C.tasaNota+" ":""}Los pagos se hacen contra cada entrega, no en una fecha fija.</p>`;
 }
 $("#iva").onchange = e => { st.iva = e.target.checked; render(); };
-document.addEventListener("click", e => { const a = e.target.closest("[data-pick]"); if (a) { st.plan = a.dataset.pick; render(); $("#cronograma").scrollIntoView({behavior:"smooth"}); } });
+document.addEventListener("click", e => { const a = e.target.closest("[data-pick]"); if (a) { st.plan = a.dataset.pick; render(); $("#simulador").scrollIntoView({behavior:"smooth"}); } });
 render();
 
 /* ---------- animaciones ---------- */
